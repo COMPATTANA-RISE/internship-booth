@@ -1,8 +1,8 @@
 /**
  * ระบบรับสมัครนักศึกษาฝึกงาน (บูธ + QR code)
- * - doGet: เสิร์ฟหน้าฟอร์ม Index.html (ลิงก์ Web app นี้คือลิงก์ที่ใช้ทำ QR)
+ * - doGet: เสิร์ฟหน้าฟอร์ม index.html (ในโปรเจ็ค Apps Script ชื่อไฟล์ Index) (ลิงก์ Web app นี้คือลิงก์ที่ใช้ทำ QR)
  * - submitApplication: บันทึกข้อมูลลงชีต "Applications" และเก็บไฟล์ลง Google Drive
- * - doPost: รองรับกรณีเอา Index.html ไปโฮสต์ที่อื่นแล้ว POST เข้ามา
+ * - doPost: รองรับกรณีเอา index.html ไปโฮสต์ที่อื่นแล้ว POST เข้ามา
  *
  * วิธีติดตั้งดูใน README.md
  */
@@ -18,16 +18,15 @@ const CONFIG = {
 
 const HEADERS = [
   'Application ID', 'Submitted at', 'ชื่อ-นามสกุล', 'ชื่อเล่น', 'อีเมล', 'เบอร์โทร',
-  'มหาวิทยาลัย', 'คณะ / สาขา', 'ชั้นปี', 'GPAX', 'ตำแหน่งที่สนใจ',
-  'เริ่มฝึก', 'สิ้นสุดฝึก', 'Portfolio / ผลงาน',
-  'Q1 นิยามตัวเอง 3 คำ', 'Q2 รับมือกับงานใหม่', 'Q2 เล่าเพิ่ม',
-  'Q3 อยากได้อะไรจากการฝึกงาน', 'Q3 เล่าเพิ่ม',
-  'Q4 เครื่องมือที่ใช้ได้', 'Q5 ผลงานที่ภูมิใจ',
+  'คณะ', 'สาขา', 'หลักสูตร', 'ชั้นปี', 'GPAX', 'Portfolio / ผลงาน',
+  'Q1 รับมือกับงานใหม่', 'Q1 เล่าเพิ่ม',
+  'Q2 อยากได้อะไรจากการฝึกงาน', 'Q2 เล่าเพิ่ม',
+  'Q3 เครื่องมือที่เคยใช้', 'Q4 ผลงานที่ภูมิใจ',
   'รูป', 'Resume', 'Folder', 'สถานะ', 'โน้ตจากทีม',
 ];
 
-const REQUIRED = ['fullName', 'nickname', 'email', 'phone', 'university', 'faculty',
-  'year', 'gpax', 'position', 'q1', 'q2', 'q3', 'q5'];
+const REQUIRED = ['fullName', 'nickname', 'email', 'phone', 'faculty', 'major',
+  'program', 'year', 'gpax', 'q2', 'q3'];
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
@@ -68,11 +67,10 @@ function submitApplication(data) {
     const row = [
       id,
       Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm:ss'),
-      data.fullName, data.nickname, data.email, data.phone,
-      data.university, data.faculty, data.year, data.gpax, data.position,
-      data.startDate || 'ยังไม่แน่ใจ', data.endDate || 'ยังไม่แน่ใจ', data.portfolio || '',
-      data.q1, data.q2, data.q2Note || '', data.q3, data.q3Note || '',
-      (data.q4 || []).join(', '), data.q5,
+      data.fullName, data.nickname, data.email, "'" + data.phone, // ' กันเลข 0 หน้าเบอร์หาย
+      data.faculty, data.major, data.program, data.year, data.gpax, data.portfolio || '',
+      data.q2, data.q2Note || '', data.q3, data.q3Note || '',
+      (data.q4 || []).join(', '), data.q5 || '',
     ].map(safeCell_);
 
     row.push(

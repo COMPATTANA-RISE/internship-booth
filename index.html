@@ -204,23 +204,16 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
   <div>
     <div class="brand"><span class="logo" aria-hidden="true"></span><span>COMPATTANA</span></div>
     <h1 class="hello">สวัสดีครับ เรากำลังหา<mark>น้องฝึกงาน</mark></h1>
-    <p class="intro">ถ้าสนใจมาลองทำงานกับทีมเรา กรอกใบสมัครจากมือถือได้เลย พี่ๆ อ่านทุกใบเองครับ</p>
   </div>
 
   <div class="sticky">
     <ul>
       <li>ใช้เวลาประมาณ 5 นาที</li>
       <li>มี Resume ก็แนบมาได้ ไม่มีก็ไม่เป็นไร</li>
-      <li>มีคำถามสั้นๆ 5 ข้อ ตอบตามจริงพอ</li>
+      <li>มีคำถามสั้นๆ 4 ข้อ ตอบตามจริงพอ</li>
     </ul>
     <span class="sig">ทีม Compattana</span>
   </div>
-
-  <ol class="what">
-    <li><b>1</b><span>แนะนำตัวและการศึกษา</span></li>
-    <li><b>2</b><span>ตำแหน่งที่สนใจและช่วงเวลาฝึก</span></li>
-    <li><b>3</b><span>ตอบคำถาม ตรวจทาน แล้วกดส่ง</span></li>
-  </ol>
 
   <div class="go">
     <div class="arrow"><svg viewBox="0 0 46 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4c9 1 17 6 21 13s9 11 17 12"/><path d="M34 23l7 6-8 3"/></svg><span>เริ่มตรงนี้</span></div>
@@ -258,11 +251,14 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
     <!-- 1 -->
     <div class="step">
       <div class="st"><h2>เรียนอยู่ที่ไหน</h2></div>
-      <div class="f"><label class="lbl" for="university">มหาวิทยาลัย / สถาบัน <span class="req">*</span></label>
-        <input class="in" type="text" id="university" name="university" required maxlength="120" enterkeyhint="next" list="uniList">
-        <datalist id="uniList"></datalist><div class="msg"></div></div>
-      <div class="f"><label class="lbl" for="faculty">คณะ / สาขา <span class="req">*</span></label>
-        <input class="in" type="text" id="faculty" name="faculty" required maxlength="120" enterkeyhint="next"><div class="msg"></div></div>
+      <div class="f"><label class="lbl" for="faculty">คณะ</label>
+        <input class="in" type="text" id="faculty" name="faculty" value="บริหารธุรกิจ" readonly tabindex="-1" style="color:var(--muted)"><div class="msg"></div></div>
+      <div class="f"><span class="lbl" id="majorL">สาขา <span class="req">*</span></span>
+        <div class="chips" role="radiogroup" aria-labelledby="majorL" id="majorChips"></div><div class="msg"></div></div>
+      <div class="f" id="majorOtherBox" hidden><label class="lbl" for="majorOther">ระบุสาขา <span class="req">*</span></label>
+        <input class="in" type="text" id="majorOther" name="majorOther" maxlength="100" enterkeyhint="next" placeholder="เช่น การจัดการโลจิสติกส์"><div class="msg"></div></div>
+      <div class="f"><span class="lbl" id="programL">หลักสูตร <span class="req">*</span></span>
+        <div class="chips" role="radiogroup" aria-labelledby="programL" id="programChips"></div><div class="msg"></div></div>
       <div class="f"><span class="lbl" id="yearL">ชั้นปี <span class="req">*</span></span>
         <div class="chips" role="radiogroup" aria-labelledby="yearL" id="yearChips"></div><div class="msg"></div></div>
       <div class="f"><label class="lbl" for="gpax">GPAX <span class="req">*</span></label>
@@ -271,75 +267,49 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
 
     <!-- 2 -->
     <div class="step">
-      <div class="st"><h2>สนใจตำแหน่งไหน</h2><p>เลือกที่อยากลองที่สุด 1 ตำแหน่ง</p></div>
-      <div class="f"><div class="cards" role="radiogroup" aria-label="ตำแหน่งที่สนใจ" id="posCards"></div><div class="msg"></div></div>
-      <div class="f" id="posOtherBox" hidden><label class="lbl" for="posOther">ระบุตำแหน่งที่สนใจ <span class="req">*</span></label>
-        <input class="in" type="text" id="posOther" name="posOther" maxlength="100" enterkeyhint="done" placeholder="เช่น Data Analyst"><div class="msg"></div></div>
-    </div>
-
-    <!-- 3 -->
-    <div class="step">
-      <div class="st"><h2>ฝึกได้ช่วงไหน</h2><p>เลือกแค่เดือนกับปีพอ</p></div>
-      <div class="f"><span class="lbl">เริ่ม</span>
-        <div class="two"><select class="in" id="sM" name="sM" aria-label="เดือนที่เริ่ม" data-date></select><select class="in" id="sY" name="sY" aria-label="ปีที่เริ่ม" data-date></select></div><div class="msg"></div></div>
-      <div class="f"><span class="lbl">ถึง</span>
-        <div class="two"><select class="in" id="eM" name="eM" aria-label="เดือนที่จบ" data-date></select><select class="in" id="eY" name="eY" aria-label="ปีที่จบ" data-date></select></div><div class="msg"></div></div>
-      <label class="tick"><input type="checkbox" id="dateUnsure" name="dateUnsure">ยังไม่แน่ใจ ไว้คุยกันอีกที</label>
-      <div class="f"><label class="lbl" for="portfolio">Portfolio / GitHub / ผลงาน <small>(ถ้ามี)</small></label>
-        <input class="in" type="url" id="portfolio" name="portfolio" inputmode="url" enterkeyhint="done" placeholder="https://"><div class="msg"></div></div>
-    </div>
-
-    <!-- 4 -->
-    <div class="step">
       <div class="st"><h2>แนบ Resume</h2><p>ไม่บังคับ ถ้ายังไม่มีกดถัดไปได้เลย</p></div>
       <div class="f"><span class="lbl">Resume <small>(ไม่บังคับ)</small></span>
         <label class="up" for="resume"><span class="thumb"></span><span class="meta"></span>
           <input type="file" id="resume" name="resume" accept="application/pdf,image/jpeg,image/png"></label>
         <button type="button" class="rm" data-clear="resume" hidden>เอาไฟล์ออก</button><div class="msg"></div></div>
       <p class="tip">PDF, JPG หรือ PNG ไม่เกิน 5 MB ถ่ายรูปจากกระดาษก็ได้</p>
+      <div class="f"><label class="lbl" for="portfolio">Portfolio / ผลงาน <small>(ถ้ามี)</small></label>
+        <input class="in" type="url" id="portfolio" name="portfolio" inputmode="url" enterkeyhint="done" placeholder="https://"><div class="msg"></div></div>
     </div>
 
-    <!-- 5 -->
+    <!-- 3 -->
     <div class="step">
-      <div class="st"><p>คำถามข้อ 1 จาก 5</p><h2>นิยามตัวเองด้วย 3 คำ</h2><span class="hand">ไม่มีถูกผิด ตอบแบบที่เป็นตัวเองเลย</span></div>
-      <div class="f"><label class="lbl" for="q1">3 คำที่เป็นตัวน้อง <span class="req">*</span></label>
-        <input class="in" type="text" id="q1" name="q1" required maxlength="120" enterkeyhint="done" placeholder="เช่น ผม หล่อ มาก"><div class="msg"></div></div>
-    </div>
-
-    <!-- 6 -->
-    <div class="step">
-      <div class="st"><p>คำถามข้อ 2 จาก 5</p><h2>ได้งานที่ไม่เคยทำ มีเวลา 3 วัน จะเริ่มยังไง</h2></div>
+      <div class="st"><p>คำถามข้อ 1 จาก 4</p><h2>ได้งานที่ไม่เคยทำ มีเวลา 3 วัน จะเริ่มยังไง</h2></div>
       <div class="f"><div class="cards" role="radiogroup" aria-label="คำถามข้อ 2" data-radio="q2"></div><div class="msg"></div></div>
       <div class="f"><label class="lbl" for="q2Note">อยากเล่าเพิ่ม <small>(ไม่บังคับ)</small></label>
         <textarea class="in note" id="q2Note" name="q2Note" maxlength="400" placeholder="พิมพ์เพิ่มเติมได้ตรงนี้"></textarea></div>
     </div>
 
-    <!-- 7 -->
+    <!-- 4 -->
     <div class="step">
-      <div class="st"><p>คำถามข้อ 3 จาก 5</p><h2>อยากได้อะไรจากการฝึกงานมากที่สุด</h2></div>
+      <div class="st"><p>คำถามข้อ 2 จาก 4</p><h2>อยากได้อะไรจากการฝึกงานมากที่สุด</h2></div>
       <div class="f"><div class="cards" role="radiogroup" aria-label="คำถามข้อ 3" data-radio="q3"></div><div class="msg"></div></div>
       <div class="f"><label class="lbl" for="q3Note">อยากเล่าเพิ่ม <small>(ไม่บังคับ)</small></label>
         <textarea class="in note" id="q3Note" name="q3Note" maxlength="400" placeholder="พิมพ์เพิ่มเติมได้ตรงนี้"></textarea></div>
     </div>
 
-    <!-- 8 -->
+    <!-- 5 -->
     <div class="step" id="toolStep">
-      <div class="st"><p>คำถามข้อ 4 จาก 5</p><h2>เคยใช้อะไรทำงานจริงบ้าง</h2><span class="hand">เลือกได้หลายอัน ยังไม่เคยใช้ก็ข้ามได้</span></div>
+      <div class="st"><p>คำถามข้อ 3 จาก 4</p><h2>เคยใช้อะไรทำงานจริงบ้าง</h2><span class="hand">เลือกได้หลายอัน ยังไม่เคยใช้ก็ข้ามได้</span></div>
       <div id="toolMain" class="tgroup" style="gap:20px"></div>
-      <details class="more" id="toolMore"><summary>ดูเครื่องมือสายอื่น</summary><div id="toolRest"></div></details>
       <div class="f"><label class="lbl" for="q4Other">อื่นๆ <small>(พิมพ์เพิ่มได้)</small></label>
-        <input class="in" type="text" id="q4Other" name="q4Other" maxlength="200" enterkeyhint="done" placeholder="เช่น Notion, Blender"></div>
+        <input class="in" type="text" id="q4Other" name="q4Other" maxlength="200" enterkeyhint="done" placeholder="เช่น Notion, Shopee Seller Center"></div>
     </div>
 
-    <!-- 9 -->
+    <!-- 6 -->
     <div class="step">
-      <div class="st"><p>คำถามข้อ 5 จาก 5</p><h2>เล่าผลงานที่ภูมิใจที่สุด</h2><span class="hand">โปรเจกต์เรียน งานอดิเรก หรือกิจกรรมก็ได้</span></div>
-      <div class="f"><label class="lbl" for="q5">ทำอะไร รับผิดชอบส่วนไหน เจอปัญหาอะไร <span class="req">*</span></label>
-        <textarea class="in" id="q5" name="q5" required maxlength="800"></textarea>
+      <div class="st"><p>คำถามข้อ 4 จาก 4</p><h2>เล่าผลงานที่ภูมิใจที่สุด</h2><span class="hand">โปรเจกต์เรียน งานอดิเรก หรือกิจกรรมก็ได้</span></div>
+      <div class="f"><label class="lbl" for="q5">ทำอะไร รับผิดชอบส่วนไหน เจอปัญหาอะไร <small>(ไม่บังคับ)</small></label>
+        <textarea class="in" id="q5" name="q5" maxlength="800"></textarea>
         <div class="cnt" data-for="q5"></div><div class="msg"></div></div>
     </div>
 
-    <!-- 10 -->
+    <!-- 7 -->
     <div class="step">
       <div class="st"><h2>ตรวจทานก่อนส่ง</h2><p>ถ้ามีอะไรผิด กดแก้ไขได้เลย</p></div>
       <div class="rv" id="review"></div>
@@ -379,95 +349,53 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
 {
   /* ถ้าเอาไฟล์นี้ไปโฮสต์เอง (เช่น GitHub Pages) ให้ใส่ URL ของ Apps Script Web app ตรงนี้
      ถ้าเปิดผ่าน URL ของ Apps Script โดยตรง ไม่ต้องแก้ */
-  const SCRIPT_URL = '';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwTX8MzTBG6jmQM8o2pINJdnR6o6YAYI_ENmDQc0CaSGCYwFmyf4P6OM74jDqJhLjrY/exec';
   const MAX = 5 * 1024 * 1024;
   const DOC_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
   const IMG_TYPES = ['image/jpeg', 'image/png'];
-  const DRAFT = 'thecube-intern-draft-v1';
+  const DRAFT = 'thecube-intern-draft-v2';
 
   /* ---------- ตัวเลือก แก้ได้ตรงนี้ ---------- */
-  const YEARS = ['ปี 1', 'ปี 2', 'ปี 3', 'ปี 4', 'ปวช. / ปวส.', 'ปริญญาโท', 'อื่นๆ'];
-  const ICON = {
-    dev: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
-    mkt: '<path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15 9a4 4 0 010 6M18 6a8 8 0 010 12"/>',
-    content: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',
-    ux: '<path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',
-    other: '<path d="M12 5v14M5 12h14"/>',
-    ask: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.5M12 17h.01"/>',
-  };
-  /* [ชื่อตำแหน่ง, คำอธิบาย, key] key ต้องตรงกับ TOOL_GROUPS */
-  const POSITIONS = [
-    ['Developer', 'เว็บ แอป ระบบหลังบ้าน', 'dev'],
-    ['การตลาด', 'วางแผน ยิงแอด วัดผล', 'mkt'],
-    ['Content', 'เขียน ถ่าย ตัดต่อ ทำโพสต์', 'content'],
-    ['UX/UI Designer', 'ออกแบบหน้าจอและการใช้งาน', 'ux'],
-    ['อื่นๆ', 'ระบุเอง', 'other'],
-    ['ยังไม่แน่ใจ ขอให้ทีมช่วยแนะนำ', 'มาคุยกันที่บูธได้', 'ask'],
-  ];
+  const MAJORS = ['สารสนเทศทางคอมพิวเตอร์', 'บัญชี', 'การจัดการ', 'การตลาด', 'การเงิน', 'อื่นๆ'];
+  const PROGRAMS = ['ปวส.', 'ปริญญาตรี'];
+  const YEARS = ['ปี 1', 'ปี 2', 'ปี 3', 'ปี 4'];
+  /* เครื่องมือข้อ 3 แยกเป็นกลุ่ม แสดงทุกกลุ่ม */
   const TOOL_GROUPS = {
-    dev: ['Flutter / Dart', 'Vue', 'React', 'Laravel / PHP', 'Node.js', 'SQL / MySQL', 'Git', 'Python', 'Docker'],
-    mkt: ['Facebook / Meta Ads', 'Google Ads', 'TikTok Ads', 'Google Analytics', 'LINE OA', 'SEO', 'Excel / Google Sheets'],
-    content: ['Canva', 'CapCut', 'Photoshop', 'Premiere Pro', 'Lightroom', 'ถ่ายรูป / วิดีโอ', 'เขียนแคปชัน / บทความ'],
-    ux: ['Figma', 'Adobe XD', 'Illustrator', 'FigJam / Miro', 'Protopie', 'Framer'],
+    mkt: ['Facebook / Meta Ads', 'TikTok Ads', 'Google Ads', 'LINE OA', 'Google Analytics', 'SEO', 'Canva', 'CapCut'],
+    ai: ['ChatGPT', 'Gemini', 'Claude', 'Microsoft Copilot', 'Perplexity', 'AI สร้างรูป / วิดีโอ'],
+    sale: ['Excel / Google Sheets', 'CRM (เช่น HubSpot, Salesforce)', 'Shopee / Lazada Seller Center', 'TikTok Shop', 'ระบบ POS หน้าร้าน', 'โทรขาย / ปิดการขาย'],
   };
-  const GROUP_NAME = { dev: 'Developer', mkt: 'การตลาด', content: 'Content', ux: 'UX/UI' };
+  const GROUP_NAME = { mkt: 'การตลาด', ai: 'AI', sale: 'งานขาย' };
   const Q2 = ['ถามพี่เลี้ยงให้อธิบายวิธีทำทั้งหมดก่อนเริ่ม', 'หาข้อมูลและลองทำเองก่อน ติดตรงไหนค่อยถาม',
     'แตกงานเป็นชิ้นเล็ก ตั้งเป้ารายวัน และอัปเดตความคืบหน้าทุกวัน', 'ขอตัวอย่างงานที่คล้ายกันมาศึกษาก่อน แล้วทำตามแบบ'];
   const Q3 = ['ได้ทำโปรเจกต์จริงที่มีคนใช้งาน', 'ได้เรียนรู้เครื่องมือและทักษะใหม่ๆ อย่างลึก',
     'ได้เห็นการทำงานเป็นทีมและกระบวนการของบริษัทจริง', 'โอกาสได้ทำงานต่อหลังเรียนจบ'];
-  const MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-  const UNIS = ['จุฬาลงกรณ์มหาวิทยาลัย', 'มหาวิทยาลัยเกษตรศาสตร์', 'มหาวิทยาลัยธรรมศาสตร์', 'มหาวิทยาลัยมหิดล', 'มหาวิทยาลัยเชียงใหม่', 'มหาวิทยาลัยขอนแก่น', 'มหาวิทยาลัยสงขลานครินทร์', 'สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง', 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี', 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ', 'มหาวิทยาลัยศรีนครินทรวิโรฒ', 'มหาวิทยาลัยบูรพา', 'มหาวิทยาลัยแม่ฟ้าหลวง', 'มหาวิทยาลัยนเรศวร', 'มหาวิทยาลัยเทคโนโลยีสุรนารี', 'มหาวิทยาลัยกรุงเทพ', 'มหาวิทยาลัยศรีปทุม', 'มหาวิทยาลัยหอการค้าไทย', 'มหาวิทยาลัยรังสิต', 'มหาวิทยาลัยราชภัฏ', 'มหาวิทยาลัยเทคโนโลยีราชมงคล'];
 
   const $ = id => document.getElementById(id);
   const form = $('form');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 
   /* ---------- build options ---------- */
   $('yearChips').innerHTML = YEARS.map((y, i) => `<label class="chip"><input type="radio" name="year" id="year_${i}" value="${esc(y)}" required><span>${esc(y)}</span></label>`).join('');
-  $('posCards').innerHTML = POSITIONS.map(([t, s, k]) =>
-    `<label class="card"><input type="radio" name="position" id="pos_${k}" value="${esc(t)}" data-k="${k}" required><span class="ico">${svg(k)}</span><span class="t">${esc(t)}<small>${esc(s)}</small></span><span class="box"></span></label>`).join('');
+  const chips = (name, arr) => arr.map((t, i) => `<label class="chip"><input type="radio" name="${name}" id="${name}_${i}" value="${esc(t)}" required><span>${esc(t)}</span></label>`).join('');
+  $('majorChips').innerHTML = chips('major', MAJORS);
+  $('programChips').innerHTML = chips('program', PROGRAMS);
   const optCards = (name, arr) => arr.map((t, i) =>
     `<label class="card"><input type="radio" name="${name}" id="${name}_${i}" value="${esc(t)}" required><span class="ico">${'กขคง'[i]}</span><span class="t">${esc(t)}</span><span class="box"></span></label>`).join('');
   document.querySelector('[data-radio=q2]').innerHTML = optCards('q2', Q2);
   document.querySelector('[data-radio=q3]').innerHTML = optCards('q3', Q3);
-  const groupEls = {};
   for (const [k, list] of Object.entries(TOOL_GROUPS)) {
     const g = document.createElement('div');
     g.className = 'tgroup';
-    g.innerHTML = `<h3>${esc(GROUP_NAME[k])}<em hidden>ตรงกับตำแหน่งที่เลือก</em></h3><div class="chips">${list.map((t, i) =>
+    g.innerHTML = `<h3>${esc(GROUP_NAME[k])}</h3><div class="chips">${list.map((t, i) =>
       `<label class="chip"><input type="checkbox" name="q4" id="q4_${k}_${i}" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('')}</div>`;
-    groupEls[k] = g;
+    $('toolMain').append(g);
   }
-  $('uniList').innerHTML = UNIS.map(u => `<option value="${esc(u)}">`).join('');
-  const thisYear = new Date().getFullYear();
-  const mOpts = '<option value="">เดือน</option>' + MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
-  const yOpts = '<option value="">ปี พ.ศ.</option>' + [0, 1, 2].map(d => `<option value="${thisYear + d}">${thisYear + d + 543}</option>`).join('');
-  $('sM').innerHTML = $('eM').innerHTML = mOpts;
-  $('sY').innerHTML = $('eY').innerHTML = yOpts;
-
-  function arrangeTools() {
-    const pos = form.querySelector('[name=position]:checked');
-    const k = pos && pos.dataset.k;
-    const main = $('toolMain'), rest = $('toolRest');
-    const match = TOOL_GROUPS[k] ? k : null;
-    for (const [gk, el] of Object.entries(groupEls)) {
-      el.querySelector('em').hidden = gk !== match;
-      (match && gk !== match ? rest : main).append(el);
-    }
-    if (match) main.prepend(groupEls[match]);
-    $('toolMore').hidden = !match;
-    /* ถ้าเคยติ๊กเครื่องมือสายอื่นไว้ เปิดส่วนนั้นให้เห็น */
-    if (match && rest.querySelector('input:checked')) $('toolMore').open = true;
-  }
-  function syncPosOther() {
-    const on = $('pos_other').checked;
-    $('posOtherBox').hidden = !on;
-    if (!on) setMsg($('posOther'), '');
-  }
-  function syncDates() {
-    const off = $('dateUnsure').checked;
-    form.querySelectorAll('[data-date]').forEach(s => { s.disabled = off; if (off) setMsg(s, ''); });
+  const majorOtherId = 'major_' + (MAJORS.length - 1);
+  function syncMajorOther() {
+    const on = $(majorOtherId).checked;
+    $('majorOtherBox').hidden = !on;
+    if (!on) setMsg($('majorOther'), '');
   }
 
   /* ---------- steps ---------- */
@@ -487,14 +415,12 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
     const nx = $('next');
     nx.textContent = cur === LAST ? 'ส่งใบสมัคร' : (cur === LAST - 1 ? 'ไปตรวจทาน' : 'ถัดไป');
     nx.classList.toggle('send', cur === LAST);
-    if (steps[cur].id === 'toolStep') arrangeTools();
     if (cur === LAST) renderReview();
     window.scrollTo(0, 0);
     saveDraft();
   }
 
   /* ---------- validation ---------- */
-  const ym = (m, y) => +$(y).value * 12 + +$(m).value;
   function filled(name) {
     const els = form.elements[name];
     if (els instanceof RadioNodeList) return [...els].some(e => e.checked);
@@ -515,13 +441,7 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
     if (el.type === 'radio') return filled(el.name) ? '' : 'เลือก 1 ข้อ';
     if (el.type === 'checkbox') return el.required && !el.checked ? 'ติ๊กยินยอมก่อนส่ง' : '';
     const v = el.value.trim();
-    if (el.hasAttribute('data-date')) {
-      if ($('dateUnsure').checked) return '';
-      if (!v) return 'เลือกเดือนและปี หรือติ๊ก "ยังไม่แน่ใจ"';
-      if (el.id === 'eY' && $('eM').value && $('sM').value && $('sY').value && ym('eM', 'eY') < ym('sM', 'sY')) return 'เดือนที่จบต้องไม่ก่อนเดือนที่เริ่ม';
-      return '';
-    }
-    if (el.id === 'posOther') return $('pos_other').checked && !v ? 'พิมพ์ตำแหน่งที่สนใจ' : '';
+    if (el.id === 'majorOther') return $(majorOtherId).checked && !v ? 'พิมพ์ชื่อสาขา' : '';
     if (el.required && !v) return 'ช่องนี้ยังว่างอยู่';
     if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'อีเมลดูไม่ถูกนะ ลองเช็กอีกที';
     if (el.id === 'phone' && v && !/^[0-9]{9,10}$/.test(v.replace(/[\s-]/g, ''))) return 'เบอร์โทร 9-10 หลัก';
@@ -587,21 +507,16 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
 
   /* ---------- values ---------- */
   const val = n => { const e = form.elements[n]; return e instanceof RadioNodeList ? e.value : (e.type === 'file' ? (e.files[0] ? e.files[0].name : '') : e.value.trim()); };
-  const position = () => $('pos_other').checked ? 'อื่นๆ: ' + val('posOther') : val('position');
+  const major = () => $(majorOtherId).checked ? 'อื่นๆ: ' + val('majorOther') : val('major');
   const tools = () => { const t = [...new Set([...form.querySelectorAll('[name=q4]:checked')].map(x => x.value))]; if (val('q4Other')) t.push(val('q4Other')); return t; };
-  const mText = (m, y) => MONTHS[+$(m).value - 1] + ' ' + (+$(y).value + 543);
-  const period = () => $('dateUnsure').checked ? ['ยังไม่แน่ใจ', 'ยังไม่แน่ใจ'] : [mText('sM', 'sY'), mText('eM', 'eY')];
   const withNote = (q, n) => val(q) + (val(n) ? '\n+ ' + val(n) : '');
 
   function renderReview() {
-    const [s, e] = period();
     const G = [
       [0, 'แนะนำตัว', [['ชื่อ', val('fullName') + ' (' + val('nickname') + ')'], ['โทร', val('phone')], ['อีเมล', val('email')], ['รูป', val('photo') ? 'แนบแล้ว' : '-']]],
-      [1, 'การศึกษา', [['สถาบัน', val('university')], ['สาขา', val('faculty')], ['ชั้นปี', val('year')], ['GPAX', val('gpax')]]],
-      [2, 'ตำแหน่ง', [['สนใจ', position()]]],
-      [3, 'ช่วงฝึก', [['ช่วง', s === e ? s : s + ' ถึง ' + e], ['ลิงก์', val('portfolio') || '-']]],
-      [4, 'Resume', [['ไฟล์', val('resume') || 'ไม่ได้แนบ']]],
-      [5, 'คำตอบ', [['ข้อ 1', val('q1')], ['ข้อ 2', withNote('q2', 'q2Note')], ['ข้อ 3', withNote('q3', 'q3Note')], ['ข้อ 4', tools().join(', ') || '-'], ['ข้อ 5', val('q5')]]],
+      [1, 'การศึกษา', [['คณะ', val('faculty')], ['สาขา', major()], ['หลักสูตร', val('program')], ['ชั้นปี', val('year')], ['GPAX', val('gpax')]]],
+      [2, 'Resume', [['ไฟล์', val('resume') || 'ไม่ได้แนบ'], ['ลิงก์', val('portfolio') || '-']]],
+      [3, 'คำตอบ', [['ข้อ 1', withNote('q2', 'q2Note')], ['ข้อ 2', withNote('q3', 'q3Note')], ['ข้อ 3', tools().join(', ') || '-'], ['ข้อ 4', val('q5') || '-']]],
     ];
     $('review').innerHTML = G.map(([to, h, rows]) =>
       `<section><h3>${esc(h)}<button type="button" data-to="${to}">แก้ไข</button></h3><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v.length > 160 ? v.slice(0, 160) + '…' : v)}</dd>`).join('')}</dl></section>`).join('');
@@ -626,7 +541,7 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
       if (el.type === 'radio' || el.type === 'checkbox') el.checked = !!d[el.id];
       else if (d[el.id] != null) el.value = d[el.id];
     }
-    syncPosOther(); syncDates();
+    syncMajorOther();
   }
   function clearDraft() { try { localStorage.removeItem(DRAFT); } catch (e) {} }
   function counters() {
@@ -681,12 +596,10 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
     $('sending').hidden = false;
     $('sendTxt').textContent = 'กำลังอัปโหลด อย่าเพิ่งปิดหน้านี้นะ';
     try {
-      const [s, e] = period();
       const p = {};
-      for (const k of ['fullName', 'nickname', 'email', 'phone', 'university', 'faculty', 'year', 'gpax', 'portfolio', 'q1', 'q2', 'q2Note', 'q3', 'q3Note', 'q5']) p[k] = val(k);
+      for (const k of ['fullName', 'nickname', 'email', 'phone', 'faculty', 'program', 'year', 'gpax', 'portfolio', 'q2', 'q2Note', 'q3', 'q3Note', 'q5']) p[k] = val(k);
       p.phone = p.phone.replace(/[\s-]/g, '');
-      p.position = position();
-      p.startDate = s; p.endDate = e;
+      p.major = major();
       p.q4 = tools();
       p.consent = $('consent').checked;
       p.photo = await packFile('photo');
@@ -696,7 +609,7 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
       clearDraft();
       $('appId').textContent = r.id;
       $('thanks').textContent = 'ขอบคุณที่แวะมานะ ' + p.nickname + ' :)';
-      $('slipInfo').innerHTML = [['ชื่อ', p.fullName], ['ตำแหน่ง', p.position], ['ส่งเมื่อ', new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })]]
+      $('slipInfo').innerHTML = [['ชื่อ', p.fullName], ['สาขา', p.major], ['ส่งเมื่อ', new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })]]
         .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
       show('done');
     } catch (err) {
@@ -726,9 +639,7 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
     const el = e.target;
     if (el.type === 'file') { showFile(el); setMsg(el, fileError(el)); }
     else if (el.type === 'radio' || el.type === 'checkbox') setMsg(el, '');
-    if (el.name === 'position') { syncPosOther(); if (el.dataset.k === 'other') setTimeout(() => $('posOther').focus(), 50); }
-    if (el.id === 'dateUnsure') syncDates();
-    if (el.matches('[data-date]') && el.closest('.bad')) setMsg(el, check(el));
+    if (el.name === 'major') { syncMajorOther(); if (el.id === majorOtherId) setTimeout(() => $('majorOther').focus(), 50); }
     saveDraft();
   });
   form.addEventListener('focusout', e => {
@@ -754,8 +665,7 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
     form.querySelectorAll('input[type=file]').forEach(showFile);
     form.querySelectorAll('.bad').forEach(f => f.classList.remove('bad'));
     form.querySelectorAll('.msg').forEach(m => m.textContent = '');
-    syncPosOther(); syncDates();
-    $('toolMore').open = false;
+    syncMajorOther();
     $('copyId').textContent = 'คัดลอกเลขที่';
     $('resume-draft').hidden = true;
     counters(); show('welcome');
@@ -763,7 +673,6 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
 
   /* ---------- init ---------- */
   form.querySelectorAll('input[type=file]').forEach(showFile);
-  arrangeTools();
   counters();
   const d0 = readDraft();
   if (d0 && Object.keys(d0).some(k => k !== '_step' && d0[k])) $('resume-draft').hidden = false;
