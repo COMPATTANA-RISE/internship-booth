@@ -21,7 +21,7 @@ const HEADERS = [
   'คณะ', 'สาขา', 'หลักสูตร', 'ชั้นปี', 'GPAX', 'Portfolio / ผลงาน',
   'Q1 รับมือกับงานใหม่', 'Q1 เล่าเพิ่ม',
   'Q2 อยากได้อะไรจากการฝึกงาน', 'Q2 เล่าเพิ่ม',
-  'Q3 เครื่องมือที่เคยใช้', 'Q4 ผลงานที่ภูมิใจ',
+  'Q3 เครื่องมือที่เคยใช้', 'Q4 ผลงานที่ภูมิใจ','Q5 การตลาด kheelen.com',
   'รูป', 'Resume', 'Folder', 'สถานะ', 'โน้ตจากทีม',
 ];
 
@@ -70,7 +70,7 @@ function submitApplication(data) {
       data.fullName, data.nickname, data.email, "'" + data.phone, // ' กันเลข 0 หน้าเบอร์หาย
       data.faculty, data.major, data.program, data.year, data.gpax, data.portfolio || '',
       data.q2, data.q2Note || '', data.q3, data.q3Note || '',
-      (data.q4 || []).join(', '), data.q5 || '',
+      (data.q4 || []).join(', '), data.q5 || '', data.q6 || '',
     ].map(safeCell_);
 
     row.push(

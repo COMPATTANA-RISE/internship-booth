@@ -80,6 +80,8 @@ mark{background:linear-gradient(transparent 55%,var(--marker) 55%,var(--marker) 
 .st h2{font-size:clamp(28px,8vw,34px);line-height:1.2;font-weight:700;margin:0;text-wrap:balance}
 .st p{margin:6px 0 0;color:var(--muted)}
 .st .hand{display:block;margin-top:8px;color:var(--orange-dk);font-size:15px}
+.extlink{display:inline-flex;align-items:center;gap:6px;margin:0 0 16px;padding:10px 16px;border:2px solid var(--blue);border-radius:10px;color:var(--blue);font-weight:600;text-decoration:none}
+.extlink:active{background:var(--blue);color:#fff}
 
 /* ---------- fields ---------- */
 .f{display:grid;gap:7px}
@@ -210,7 +212,7 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
     <ul>
       <li>ใช้เวลาประมาณ 5 นาที</li>
       <li>มี Resume ก็แนบมาได้ ไม่มีก็ไม่เป็นไร</li>
-      <li>มีคำถามสั้นๆ 4 ข้อ ตอบตามจริงพอ</li>
+      <li>มีคำถามสั้นๆ 5 ข้อ ตอบตามจริงพอ</li>
     </ul>
     <span class="sig">ทีม Compattana</span>
   </div>
@@ -279,7 +281,7 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
 
     <!-- 3 -->
     <div class="step">
-      <div class="st"><p>คำถามข้อ 1 จาก 4</p><h2>ได้งานที่ไม่เคยทำ มีเวลา 3 วัน จะเริ่มยังไง</h2></div>
+      <div class="st"><p>คำถามข้อ 1 จาก 5</p><h2>ได้งานที่ไม่เคยทำ มีเวลา 3 วัน จะเริ่มยังไง</h2></div>
       <div class="f"><div class="cards" role="radiogroup" aria-label="คำถามข้อ 2" data-radio="q2"></div><div class="msg"></div></div>
       <div class="f"><label class="lbl" for="q2Note">อยากเล่าเพิ่ม <small>(ไม่บังคับ)</small></label>
         <textarea class="in note" id="q2Note" name="q2Note" maxlength="400" placeholder="พิมพ์เพิ่มเติมได้ตรงนี้"></textarea></div>
@@ -287,7 +289,7 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
 
     <!-- 4 -->
     <div class="step">
-      <div class="st"><p>คำถามข้อ 2 จาก 4</p><h2>อยากได้อะไรจากการฝึกงานมากที่สุด</h2></div>
+      <div class="st"><p>คำถามข้อ 2 จาก 5</p><h2>อยากได้อะไรจากการฝึกงานมากที่สุด</h2></div>
       <div class="f"><div class="cards" role="radiogroup" aria-label="คำถามข้อ 3" data-radio="q3"></div><div class="msg"></div></div>
       <div class="f"><label class="lbl" for="q3Note">อยากเล่าเพิ่ม <small>(ไม่บังคับ)</small></label>
         <textarea class="in note" id="q3Note" name="q3Note" maxlength="400" placeholder="พิมพ์เพิ่มเติมได้ตรงนี้"></textarea></div>
@@ -295,7 +297,7 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
 
     <!-- 5 -->
     <div class="step" id="toolStep">
-      <div class="st"><p>คำถามข้อ 3 จาก 4</p><h2>เคยใช้อะไรทำงานจริงบ้าง</h2><span class="hand">เลือกได้หลายอัน ยังไม่เคยใช้ก็ข้ามได้</span></div>
+      <div class="st"><p>คำถามข้อ 3 จาก 5</p><h2>เคยใช้อะไรทำงานจริงบ้าง</h2><span class="hand">เลือกได้หลายอัน ยังไม่เคยใช้ก็ข้ามได้</span></div>
       <div id="toolMain" class="tgroup" style="gap:20px"></div>
       <div class="f"><label class="lbl" for="q4Other">อื่นๆ <small>(พิมพ์เพิ่มได้)</small></label>
         <input class="in" type="text" id="q4Other" name="q4Other" maxlength="200" enterkeyhint="done" placeholder="เช่น Notion, Shopee Seller Center"></div>
@@ -303,13 +305,22 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
 
     <!-- 6 -->
     <div class="step">
-      <div class="st"><p>คำถามข้อ 4 จาก 4</p><h2>เล่าผลงานที่ภูมิใจที่สุด</h2><span class="hand">โปรเจกต์เรียน งานอดิเรก หรือกิจกรรมก็ได้</span></div>
+      <div class="st"><p>คำถามข้อ 4 จาก 5</p><h2>เล่าผลงานที่ภูมิใจที่สุด</h2><span class="hand">โปรเจกต์เรียน งานอดิเรก หรือกิจกรรมก็ได้</span></div>
       <div class="f"><label class="lbl" for="q5">ทำอะไร รับผิดชอบส่วนไหน เจอปัญหาอะไร <small>(ไม่บังคับ)</small></label>
         <textarea class="in" id="q5" name="q5" maxlength="800"></textarea>
         <div class="cnt" data-for="q5"></div><div class="msg"></div></div>
     </div>
 
     <!-- 7 -->
+    <div class="step">
+      <div class="st"><p>คำถามข้อ 5 จาก 5</p><h2>คิดยังไงกับการทำการตลาดให้ระบบ kheelen.com</h2><span class="hand">เข้าไปดูและศึกษาก่อนว่าคืออะไร แล้วเล่าให้ฟังหน่อย</span></div>
+      <a class="extlink" href="https://kheelen.com" target="_blank" rel="noopener">เปิดดู kheelen.com ↗</a>
+      <div class="f"><label class="lbl" for="q6">ถ้าให้ทำการตลาดระบบนี้ จะทำยังไง <small>(ไม่บังคับ แต่ถ้าตอบจะดีมาก)</small></label>
+        <textarea class="in" id="q6" name="q6" maxlength="800" placeholder="เช่น ระบบนี้คืออะไร ใครน่าจะใช้ และจะทำให้คนรู้จักยังไง"></textarea>
+        <div class="cnt" data-for="q6"></div><div class="msg"></div></div>
+    </div>
+
+    <!-- 8 -->
     <div class="step">
       <div class="st"><h2>ตรวจทานก่อนส่ง</h2><p>ถ้ามีอะไรผิด กดแก้ไขได้เลย</p></div>
       <div class="rv" id="review"></div>
@@ -516,7 +527,7 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
       [0, 'แนะนำตัว', [['ชื่อ', val('fullName') + ' (' + val('nickname') + ')'], ['โทร', val('phone')], ['อีเมล', val('email')], ['รูป', val('photo') ? 'แนบแล้ว' : '-']]],
       [1, 'การศึกษา', [['คณะ', val('faculty')], ['สาขา', major()], ['หลักสูตร', val('program')], ['ชั้นปี', val('year')], ['GPAX', val('gpax')]]],
       [2, 'Resume', [['ไฟล์', val('resume') || 'ไม่ได้แนบ'], ['ลิงก์', val('portfolio') || '-']]],
-      [3, 'คำตอบ', [['ข้อ 1', withNote('q2', 'q2Note')], ['ข้อ 2', withNote('q3', 'q3Note')], ['ข้อ 3', tools().join(', ') || '-'], ['ข้อ 4', val('q5') || '-']]],
+      [3, 'คำตอบ', [['ข้อ 1', withNote('q2', 'q2Note')], ['ข้อ 2', withNote('q3', 'q3Note')], ['ข้อ 3', tools().join(', ') || '-'], ['ข้อ 4', val('q5') || '-'], ['ข้อ 5', val('q6') || '-']]],
     ];
     $('review').innerHTML = G.map(([to, h, rows]) =>
       `<section><h3>${esc(h)}<button type="button" data-to="${to}">แก้ไข</button></h3><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v.length > 160 ? v.slice(0, 160) + '…' : v)}</dd>`).join('')}</dl></section>`).join('');
@@ -597,7 +608,7 @@ details.more>div{display:grid;gap:18px;margin-top:10px}
     $('sendTxt').textContent = 'กำลังอัปโหลด อย่าเพิ่งปิดหน้านี้นะ';
     try {
       const p = {};
-      for (const k of ['fullName', 'nickname', 'email', 'phone', 'faculty', 'program', 'year', 'gpax', 'portfolio', 'q2', 'q2Note', 'q3', 'q3Note', 'q5']) p[k] = val(k);
+      for (const k of ['fullName', 'nickname', 'email', 'phone', 'faculty', 'program', 'year', 'gpax', 'portfolio', 'q2', 'q2Note', 'q3', 'q3Note', 'q5', 'q6']) p[k] = val(k);
       p.phone = p.phone.replace(/[\s-]/g, '');
       p.major = major();
       p.q4 = tools();
